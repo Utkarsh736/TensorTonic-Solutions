@@ -104,6 +104,12 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Vector Addition | Implement elementwise vector addition in Triton with contiguous program tiles and safe masking for partial tails. | https://www.tensortonic.com/problems/triton-vector-addition |
 | Vector Addition | Implement bounds-checked pointwise vector addition in CUDA with one thread per output element. | https://www.tensortonic.com/problems/vector-addition |
 | Vector Subtraction | Implement bounds-checked pointwise vector subtraction in CUDA with one thread per output element. | https://www.tensortonic.com/problems/vector-subtract |
+| Build Grounded Context |  | https://www.tensortonic.com/projects/rag-agent/rag-build-context |
+| Validate Citations Against Retrieved Evidence |  | https://www.tensortonic.com/projects/rag-agent/rag-cited-answer |
+| Create Searchable Chunk Embeddings |  | https://www.tensortonic.com/projects/rag-agent/rag-create-text-embedding |
+| Split Documents into Retrieval Chunks |  | https://www.tensortonic.com/projects/rag-agent/rag-load-documents |
+| Evaluate Whether Retrieval Found the Expected Evidence |  | https://www.tensortonic.com/projects/rag-agent/rag-recall-at-k |
+| Retrieve the Most Relevant Chunks |  | https://www.tensortonic.com/projects/rag-agent/rag-retrieve-top-k |
 | Data Augmentation | Implement AlexNet image augmentation operations for deterministic crops, horizontal flips, and intensity changes. | https://www.tensortonic.com/research/alexnet/alexnet-augmentation |
 | AlexNet Convolution Layer | Implement an AlexNet convolutional layer with learned filters, bias, stride, padding, and multi-channel outputs. | https://www.tensortonic.com/research/alexnet/alexnet-conv-layers |
 | Dropout Regularization | Implement inverted dropout for AlexNet with seeded masks and training-versus-inference behavior. | https://www.tensortonic.com/research/alexnet/alexnet-dropout |
@@ -149,6 +155,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Gated Residual Write | Write a sublayer output back into four Qwen4-Max residual branches with per-branch scales between zero and two computed from normalized branches. | https://www.tensortonic.com/research/qwen4-max/q4m-gated-residual-write |
 | N-gram Hashing | Compute Qwen4-Max N-gram hash ids with the Engram multiplicative-XOR hash over suffix n-grams and prime-sized heads. | https://www.tensortonic.com/research/qwen4-max/q4m-ngram-hashing |
 | QSA Block Indexer | Score compressed key blocks for every query with Qwen Sparse Attention's ReLU multi-query indexer, block-start RoPE, and a block-causal mask. | https://www.tensortonic.com/research/qwen4-max/q4m-qsa-block-scores |
+| QSA Token Selection | Turn Qwen Sparse Attention block scores into per-query token sets and run multi-head softmax attention over only the selected tokens. | https://www.tensortonic.com/research/qwen4-max/q4m-qsa-sparse-attention |
 | BatchNorm in ResNet | Implement ResNet batch normalization with channel statistics, learned scale and bias, and training or inference behavior. | https://www.tensortonic.com/research/resnet/resnet-batch-norm |
 | Bottleneck Block | Build a ResNet bottleneck block using 1x1 channel reduction, 3x3 convolution, and 1x1 channel expansion. | https://www.tensortonic.com/research/resnet/resnet-bottleneck |
 | Convolutional Block | Implement a ResNet convolutional block with a projected shortcut that matches changed spatial and channel dimensions. | https://www.tensortonic.com/research/resnet/resnet-conv-block |
