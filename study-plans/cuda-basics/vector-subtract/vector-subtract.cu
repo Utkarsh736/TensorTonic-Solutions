@@ -1,9 +1,10 @@
 #include <cuda_runtime.h>
 
 __global__ void vector_sub(const float* A, const float* B, float* C, int N) {
-    int idx = blockIdx.x*blockDim.x + threadIdx.x;
-    if (idx<N){
-        C[idx] = A[idx]-B[idx];
+    // Store N element-wise results in C; this kernel returns no value.
+    int i = blockIdx.x*blockDim.x + threadIdx.x;
+    if (i<N){
+        C[i] = A[i] - B[i];
     }
 }
 
