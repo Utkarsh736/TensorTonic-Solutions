@@ -1,9 +1,10 @@
 #include <cuda_runtime.h>
 
 __global__ void relu_kernel(const float* input, float* output, int N) {
-    int idx = blockIdx.x*blockDim.x + threadIdx.x;
-    if(idx<N){
-        output[idx] = fmaxf(input[idx], 0.0f);
+    // Store N element-wise results in output; this kernel returns no value.
+    int i = blockDim.x*blockIdx.x + threadIdx.x;
+    if (i<N){
+        output[i] = fmaxf(input[i], 0.0f);
     }
 }
 
