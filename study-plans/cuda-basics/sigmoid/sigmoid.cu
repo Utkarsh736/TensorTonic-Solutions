@@ -2,9 +2,10 @@
 #include <math.h>
 
 __global__ void sigmoid_kernel(const float* input, float* output, int N) {
-    int idx = blockIdx.x*blockDim.x + threadIdx.x;
-    if(idx<N){
-        output[idx] = (1.0f/(1.0f + __expf(-input[idx])));
+    // Store N element-wise results in output; this kernel returns no value.
+    int i = blockDim.x*blockIdx.x + threadIdx.x;
+    if (i<N){
+        output[i] = 1.0f/(1.0f + expf(-input[i]));
     }
 }
 
