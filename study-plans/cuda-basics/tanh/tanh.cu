@@ -2,14 +2,14 @@
 #include <math.h>
 
 __global__ void tanh_kernel(const float* input, float* output, int N) {
-    int idx = blockIdx.x*blockDim.x + threadIdx.x;
-    if(idx<N){
-        float val = input[idx];
-
-        float exp_pos = __expf(val);
-        float exp_neg = __expf(-val);
+    // Store N element-wise results in output; this kernel returns no value.
+    int i = blockDim.x*blockIdx.x + threadIdx.x;
+    if (i<N){
+        float x = input[i];
+        float a = expf(-2.0f * fabsf(x));
+        float y = (1.0f - a) / (1.0f + a);
         
-        output[idx] = (exp_pos-exp_neg)/(exp_pos+exp_neg);
+        output[i] = copysignf(y, x);
     }
 }
 
