@@ -1,11 +1,14 @@
 #include <cuda_runtime.h>
 
 __global__ void leaky_relu_kernel(const float* input, float* output, float alpha, int N) {
-    int idx = blockIdx.x*blockDim.x + threadIdx.x;
-    if(idx<N){
-        float val = input[idx];
-
-        output[idx] = (val>=0.0f)?val:val*alpha;
+    // Write the float32 results into output; this kernel returns no value.
+    int i = blockDim.x*blockIdx.x + threadIdx.x;
+    if (i<N){
+        if (input[i]>=0.0f){
+            output[i] = input[i];
+        } else {
+            output[i] = alpha*input[i];
+        }
     }
 }
 
