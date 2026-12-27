@@ -91,6 +91,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Masked Mean Without Boolean Indexing | Compute a masked mean in JAX with jnp.where so every shape stays static under jit, returning 0 for slices with no valid entries. | https://www.tensortonic.com/problems/jax-l01-masked-mean |
 | Pad and Mask to Bucket Length | Pad a flat ragged token batch to the smallest fitting bucket in JAX with a cumsum-offset gather under jit, so each bucket compiles once. | https://www.tensortonic.com/problems/jax-l01-pad-and-mask-buckets |
 | PRNG Key Splitting | Generate reproducible per-layer dropout masks in JAX from one seed by splitting PRNG keys explicitly and never reusing a key. | https://www.tensortonic.com/problems/jax-l01-prng-key-splitting |
+| Value and Grad of a Loss | Use jax.value_and_grad to get a logistic regression loss and the gradients of a parameter dict in one forward and backward pass. | https://www.tensortonic.com/problems/jax-l02-value-and-grad-loss |
 | Layer Normalization | Implement fused row-wise LayerNorm in CUDA with shared-memory mean and variance reduction, affine scale, and bias. | https://www.tensortonic.com/problems/layer-norm |
 | Implement Manhattan Distance | Compute Manhattan distance between equal-length vectors by summing absolute coordinate differences. | https://www.tensortonic.com/problems/manhattan-distance |
 | Matrix Addition | Implement elementwise matrix addition in CUDA with a two-dimensional grid, row-major indexing, and bounds checks. | https://www.tensortonic.com/problems/matrix-addition |
